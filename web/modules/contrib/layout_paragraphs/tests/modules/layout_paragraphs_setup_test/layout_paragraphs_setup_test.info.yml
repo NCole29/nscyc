@@ -12,7 +12,7 @@ dependencies:
   - paragraphs:paragraphs_test
   - layout_paragraphs:layout_paragraphs
 
-# Information added by Drupal.org packaging script on 2026-10-08
-version: '2.1.4'
+# Information added by Drupal.org packaging script on 2026-10-09
+version: '2.1.5'
 project: 'layout_paragraphs'
-datestamp: 1791472562
+datestamp: 1791575737

@@ -16,6 +16,7 @@ use Drupal\Core\Layout\LayoutPluginManagerInterface;
 use Drupal\Core\Entity\EntityTypeBundleInfoInterface;
 use Drupal\layout_paragraphs\LayoutParagraphsSection;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\Plugin\PreviewAwarePluginInterface;
 use Drupal\layout_paragraphs\LayoutParagraphsComponent;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\layout_paragraphs\LayoutParagraphsLayoutTempstoreRepository;
@@ -174,6 +175,9 @@ class LayoutParagraphsBuilder extends RenderElementBase implements ContainerFact
       if ($component->isLayout()) {
         $section = $this->layoutParagraphsLayout->getLayoutSection($component->getEntity());
         $layout_plugin_instance = $this->layoutPluginInstance($section);
+        if ($layout_plugin_instance instanceof PreviewAwarePluginInterface) {
+          $layout_plugin_instance->setInPreview(TRUE);
+        }
         foreach (array_keys($element['#components'][$uuid]['regions']) as $region_name) {
           foreach ($section->getComponentsForRegion($region_name) as $child_component) {
             $child_uuid = $child_component->getEntity()->uuid();
@@ -498,6 +502,9 @@ class LayoutParagraphsBuilder extends RenderElementBase implements ContainerFact
    *
    * @param \Drupal\layout_paragraphs\LayoutParagraphsSection $section
    *   The section.
+   *
+   * @return \Drupal\Core\Layout\LayoutInterface
+   *   The layout plugin instance.
    */
   protected function layoutPluginInstance(LayoutParagraphsSection $section) {
     $layout_id = $section->getLayoutId();
