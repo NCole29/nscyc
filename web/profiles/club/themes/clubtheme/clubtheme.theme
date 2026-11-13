@@ -207,4 +207,4 @@ function clubtheme_preprocess_field__paragraph__field_image(&$variables) {
   if (isset($link)) {
     $variables['items'][0]['content']['#url'] = $link;
   }
-}  
+} 
