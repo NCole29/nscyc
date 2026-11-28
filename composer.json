@@ -144,9 +144,9 @@
     "drupal/config_split": "^2.0",
     "drupal/contact_storage": "*",
     "drupal/content_moderation_notifications": "^3.9",
-    "drupal/core-composer-scaffold": "10.6.22",
-    "drupal/core-project-message": "10.6.22",
-    "drupal/core-recommended": "10.6.22",
+    "drupal/core-composer-scaffold": "10.6.23",
+    "drupal/core-project-message": "10.6.23",
+    "drupal/core-recommended": "10.6.23",
     "drupal/crop": "^2.6",
     "drupal/css_editor": "^2.1",
     "drupal/csv_serialization": "^4.0",
@@ -171,7 +171,7 @@
     "drupal/inline_entity_form": "^3.0",
     "drupal/key": "^1.22",
     "drupal/kint": "^2.3",
-    "drupal/layout_builder_admin_theme": "^2.0",
+    "drupal/layout_builder_admin_theme": "^2.1",
     "drupal/layout_builder_restrictions": "^3.0",
     "drupal/layout_paragraphs": "^2.1",
     "drupal/leaflet": "^10.4",
@@ -332,11 +332,13 @@
       "clean-c3js": "chmod +x scripts/clean-c3js.sh && ./scripts/clean-c3js.sh",
       "post-install-cmd": [
         "@clean-billboardjs",
-        "@clean-c3js"
+        "@clean-c3js",
+         "rm -f web/core/install.php"
       ],
       "post-update-cmd": [
         "@clean-billboardjs",
-        "@clean-c3js"
+        "@clean-c3js",
+         "rm -f web/core/install.php"
       ]
   }
 }
